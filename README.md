@@ -23,6 +23,8 @@ quarto render
 
 The analysis regenerates the PR screening tags and included manuscript tables from the frozen public CSV inputs. Use `python scripts/analyze.py --check` to verify that derived files match. The Word script generates a reference document from the Pandoc default and applies the journal's published page and body styles. Quarto writes the website, working PDF and editable Word manuscript to `_manuscript/`. The Actions workflow verifies, renders and deploys the same source from `main`.
 
+The [timeline figure](figures/documentary-timeline.pdf) is available as a vector PDF. To regenerate it and the 600 dpi PNG used in the manuscript, run `python scripts/plot_timeline.py` with ReportLab and Poppler available.
+
 The collector supports a new API snapshot. Use a separate output directory when reproducing the collection and specify the snapshot cut-off in UTC.
 
 ```sh

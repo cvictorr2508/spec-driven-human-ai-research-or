@@ -4,6 +4,7 @@ project:
     - index.qmd
   resources:
     - appendix/data/**
+    - figures/documentary-timeline.pdf
 
 manuscript:
   article: index.qmd

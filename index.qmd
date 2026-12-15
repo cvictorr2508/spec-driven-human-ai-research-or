@@ -1,0 +1,136 @@
+---
+title: "Specification-Driven Human-Supervised AI-Assisted Research in Operations Research: A Longitudinal Multiple-Case Study"
+subtitle: "Working manuscript on a documentary audit"
+date: 2026-12-15
+lang: en
+abstract: |
+  Computational operations research depends on alignment between scientific intent, mathematical formulation, executable software and the evidence used to interpret its outputs. We examine three related projects on agricultural storage networks, neural warm starts for facility location, and computational telemetry. A GitHub inventory contains 326 pull requests and 9,445 changed-path records. A purposive audit of ten development episodes traces specification, verification, provenance and human decisions. Nine episodes had contemporaneous specifications, eight had documented human dispositions, and three of eight assessable episodes required correction. The cases illustrate an objective reformulation, withdrawal of a planned evaluation campaign, and a change in retry seeds that qualified aggregate telemetry evidence. The audit supports an episode-level framework for examining scientific assurance under human supervision. Model versions and repeated agent evaluations remain unresolved in the audited record.
+keywords:
+  - operations research
+  - AI-assisted research
+  - specification
+  - human oversight
+  - mathematical verification
+  - provenance
+  - reproducibility
+bibliography: references.bib
+csl: references.csl
+---
+
+**Keywords** — operations research, AI-assisted research, specification, human oversight, mathematical verification, provenance, reproducibility.
+
+# Introduction
+
+The research record of a computational operations research (OR) project may contain a mathematical model, a software implementation, a set of experiments and a manuscript that interprets the results. Each transformation introduces a distinct opportunity for error. A solver may optimize an objective in the wrong direction. A valid incumbent may come from a different experiment from the one approved. A table of internally consistent measurements may combine trials that use different effective seeds. When AI assistants contribute to modeling or implementation, researchers need evidence that identifies whose instruction governed each transformation and what was verified before the result was accepted.
+
+Natural-language model construction and solver-enabled agents bring these questions into OR [@ahmaditeshnizi2024]. Requirements traceability follows requirements through implementation and maintenance [@gotel1994]. Design by contract expresses obligations and invariants at software interfaces [@meyer1992]. Computational reproducibility links a result to the procedures and artifacts that produced it [@sandve2013]. In OR, a scientific contract can specify a mathematical objective, admissible input population, solver budget, units, censoring rule or interpretation boundary. Different claims require different checks even when they share an implementation.
+
+We study documentary evidence from three related projects. The unit is a development episode with an identifiable scientific objective or discrepancy and an observable decision or an open evidentiary question. Our questions concern how researchers specify the intended task, what decisions remain under human authority, what verification detects, how the record preserves corrective interventions, and whether a reader can trace the path to an accepted interpretation. The contribution is a reproducible account of **scientific assurance** around AI-assisted work, with episode-specific limits on attributing actions or outcomes to AI.
+
+# Cases and documentary method
+
+The retrospective, embedded multiple-case design uses within-case reconstruction followed by comparison across cases [@yin2018]. The projects belong to the same research program and share governance. Agrologistic studies deterministic and two-stage stochastic mixed-integer models for agricultural storage networks. CFL-GNN studies partial warm starts for capacitated facility location. PaScal develops telemetry and provenance tooling for controlled optimization experiments. Each case provides a distinct setting in which a decision about formulation, comparison or interpretation can be checked against its documentary record.
+
+## Inventory and episode selection
+
+The level-A inventory comes from paginated GitHub REST records. We classified each PR by its public state at the date and time in @tbl-census. The snapshot preserves identifiers, timestamps, repository and branch references, head and merge SHAs where available, and changed paths. We screened titles and paths with overlapping categories to support navigation. These categories are retrieval aids. For example, a test path identifies a possible verification artifact, and its scientific meaning requires reading the test or report.
+
+{{< include appendix/generated/census.qmd >}}
+
+The level-B reconstruction used a purposive set of ten episodes, with three each from Agrologistic and PaScal and four from CFL-GNN. These span documented acceptance, correction, explicit retirement of a proposed campaign and unresolved outcomes. An episode qualified when a bounded OR-related objective and a public anchor supported reconstruction of an implementation, verification, human disposition or unresolved decision. The dates bound observations in the selected sources. Several PRs may contribute to an episode. We retain unresolved episodes when a decision gap is itself part of the evidence. We excluded maintenance activity whose link to an OR objective could not be established. Selection was informed by the project records and the pre-existing manuscript plan. The resulting proportions describe this selected set.
+
+We recorded contemporaneous and reconstructed specifications separately. For evidence traceability we required an objective, implementation identity, verification evidence proportionate to the scope, and a dated documented disposition for the question being coded. For human decision coverage we required attribution to a researcher or another identified human role through an approval, correction, deferral or reasoned acceptance record. PR state alone was insufficient. The corrective intervention denominator includes episodes with a documented audit end and enough information to assess whether a correction occurred. An episode can be inconclusive on the scientific question and still qualify for that denominator when the audit resolved the operational disposition.
+
+# Scientific assurance framework
+
+The Agrologistic methodology appendix describes six phases of supervised work. We retain those phases and use **specification** as a versioned link among the phases. Source and evidence identifiers persist across returns to a prior phase. An infeasible implementation may require revisiting the mathematical premise. A valid run with unqualified inputs may require revisiting the experiment contract. [Agrologistic Appendix B](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/e8944d9bab0bd59c31f80df6f3467587f451b8cf/manuscript/mvp3-review/supplement.tex#L292).
+
+| Phase | Scientific function | Documentary output |
+| --- | --- | --- |
+| P1. Human Scientific Intent | Specify the decision problem, assumptions and scientific scope | Approved question and requirements |
+| P2. AI-Assisted Implementation | Translate reviewed requirements into artifacts, with attributable assistance where recorded | Source version, permitted scope and changes |
+| P3. Technical Verification | Check software behavior and declared invariants | Test definition, environment and observed result |
+| P4. Scientific Validation | Evaluate whether the model, experiment and evidence address the research question | Numerical checks, receipts and interpretation limits |
+| P5. Human Scientific Decision | Accept, qualify, revise, reject or defer a result | Dated decision and rationale |
+| P6. Provenance and Reporting | Trace public claims to their producing context | Source, input, run and evidence identifiers |
+
+: Scientific assurance phases and expected documentary records. {#tbl-phases}
+
+The levels of verification provide separate evidence about the object of the claim. V1 asks whether the software performs its specified operations. V2 asks whether its mathematics matches the reviewed specification. V3 asks whether the experimental record conforms to the approved design. V4 asks whether qualified empirical evidence supports a substantive scientific claim. A V3 check may identify nonconformance and still count as a documented verification. A V1 check of a scheduler simulation speaks to software behavior within that simulation. V4 requires evidence about the underlying OR task.
+
+# Results
+
+## Agrologistic
+
+**AGRO-01. Objective reformulation.** The documentary rationale records a researcher requirement for one scalar economic objective. A shared deterministic and two-stage extensive-form implementation charges investment once and weights operating recourse by scenario probabilities. It preserves the approved penalties and keeps the archived hierarchical version available. Analytical reconstruction, deterministic specialization and native regressions qualified the revised implementation in the small-model scope. The earlier closed-unmerged PR and the accepted replacement identify the technical transition. The record establishes requirements, correction and verification at that scope. The model version contributing to that exact episode is unresolved. [Scalar qualification](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/9b41ecc3bc6410bfe90e75d54d72ef1115f25b89/docs/mvp2_scalar_r1_qualification.md).
+
+**AGRO-02. Time-limited observation.** A bounded SCIP run reached four hours with zero incumbents. Archive replay and checks for fabricated incumbent or gap values preserved the negative observation. The approved follow-up planning kept this outcome separate from feasible observations under another solver profile. The record supports a no-incumbent observation under the recorded limit. It leaves feasibility, incumbent quality and the effect of a longer run unresolved. [SCIP audit](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/132).
+
+**AGRO-03. Scope and preservation of accepted evidence.** The closeout distinguishes 16 qualified original h215 vectors, the retained out-of-memory attempt, a retry and an instrumented replication. Scale results apply to fixed K = 4 with nine scenarios at each of the three larger evaluated sizes. Hardware and resource profiles constrain cross-profile interpretation. Two independent cluster checksum confirmations were outstanding in the inspected record. The episode illustrates scoped acceptance with the failed attempt still visible. [Scale and editorial closeout](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/169).
+
+## CFL-GNN
+
+**CFL-04. Agent-linked data preparation.** The merged May 2026 change adds a Gurobi transformer that reads compressed CFL instances and exports variable and constraint counts to Parquet. The PR links the task to Jules, and the bot appears in the review discussion. The source provides tool-level attribution for this episode and exposes the implementation. The original prompt, underlying model, run conditions and evidence for the accuracy or completeness of the extracted data were unavailable in the inspected record. [Jules-linked PR](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/2).
+
+**CFL-01. Retirement of a proposed benchmark campaign.** The researcher discontinued a planned 990-evaluation campaign and its proposed alternatives. The launcher was disabled and the recorded technical pilots were retained, including a licence failure, a watchdog failure and six censored technical solves. The source records zero submissions for the 990-cell campaign. Retirement is classified as rejection of the planned scope. Agent involvement in the proposal and its model version remain unresolved. [Campaign closeout](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/98).
+
+**CFL-02. Freeze of the experimental contract.** The project froze 42 training, nine validation and nine test parents plus six hard transfer-only parents. A deterministic ranking rule, a versioned schema, and explicit run-linkage fields support checks against changes in the experimental population or outcomes. The documented approval and CI runs qualify the offline contract. The planned observations required later native evidence. [Frozen scientific contract](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/blob/a2f475682e7b51055d24f487eb2a125426c3373c/docs/research/mvp3/s1a-contract.md).
+
+**CFL-03. Solver benefit as an open question.** The CPU-only evaluation specified 45 paired baseline, random and guided cells over 15 frozen parents. The observed scheduler simulation exercised dispatch, preserving failure states under limited capacity. Its verification concerns the dispatcher. Solver benefit requires comparable attained targets and clocks, including preparation, in the actual solver runs. The episode was open at the audit cut-off. [Paired evaluation design](https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/109).
+
+## PaScal
+
+**PASCAL-01. Objective direction.** The source facility-location inputs declared maximization. The corrected experiment contract enforces minimization, records source and effective objective directions and retains the 300-second budget. The qualified default-Gurobi telemetry record contains 90 attempted runs and 81 telemetry-valid runs, with all attempts terminating at the time limit. Validity in this record concerns telemetry and the corrected profile. [Objective-sense correction](https://github.com/cvictorr2508/pascal-suite-python/pull/22).
+
+**PASCAL-02. Result-generation lineage.** The archive retained the historical CSV bytes and documented their distinct generation. The corrected release has a separate registry and two published CSV digests. The offline checks qualify numerical consistency for 360 logical attempts. The reported 362 physical attempts remain incompletely traceable in the public record. [Result-lineage audit](https://github.com/cvictorr2508/pascal-suite-python/blob/5e225babe46838e838620dad0ab5b48fec989cfe/docs/result-lineage-audit.md).
+
+**PASCAL-03. Retry equivalence.** Reindexing the workload for a retry changed the effective seed from 10002 to 10000. Remapping the output index left the executed seed intact. The available receipt records four valid original observations and two valid retry observations in the affected cell. Four same-seed observations fall below the stated requirement of five. The human editorial decision retained the original submission in view of its Gurobi focus. The record documents the decision and the limits of interpreting SCIP-dependent aggregates. [SCIP retry audit](https://github.com/cvictorr2508/pascal-suite-python/blob/1f7192645c0b1674a6978da2e157b1e4fd457eee/docs/scip-retry-audit.md).
+
+## Cross-case findings
+
+{{< include appendix/generated/indicators.qmd >}}
+
+{{< include appendix/generated/outcomes.qmd >}}
+
+Three kinds of decisions emerged in the selected episodes. The scalar and objective-direction corrections protected the scientific objective (V2). The CFL-GNN retirement and frozen population protected the comparison design (V3). The PaScal retry and Agrologistic scale closeout conditioned what evidence could support an interpretation (V3 and V4). The strongest chains joined a versioned intent or contract to a bounded verification result and a documented human decision. An open PR can contain rich verification evidence while the decision endpoint remains unavailable.
+
+Project records describe Gurobot, Codex, Gemini and GPT-based assistance at the program level. The Jules episode links a specific tool to an implementation PR. Across the cases, the documents also record researcher control of mathematical choices, execution approvals and interpretation. The record identifies no exact public 2026 model release tied to a qualifying run in these episodes. Tool mentions, PR authorship and merge state cannot identify which actions the underlying model performed.
+
+# Discussion
+
+The cases expose a recurring gap between software verification and authorization of scientific claims. In Agrologistic, a formulation that preserves physical constraints can still answer a different economic question. In CFL-GNN, pilot executions and a working dispatcher can inform preparation while a paired evaluation remains open. In PaScal, consistent published tables can coexist with an incompletely resolved retry lineage. These patterns motivate retaining a specification version, a verification result with explicit scope and an attributable disposition together at each decision.
+
+Specifications also provide a record of what was allowed to change. The AGRO revision replaced an objective formulation and kept the earlier history readable. The CFL contract froze membership before native collection. The PaScal audit recorded the changed seed without altering the execution record. Such decisions give later readers a way to distinguish later interpretation from earlier experimental conditions. The study does not estimate a change in productivity, model accuracy or scientific quality attributable to AI or specification-driven development.
+
+## Limitations
+
+The sample deliberately covers corrective and mixed outcomes. Frequencies from it cannot characterize the 326 PRs or the larger research program. A single coding pass and the retrospective design expose the analysis to selection and interpretation bias. Shared researchers and governance make the three cases dependent. The public record underrepresents private conversations, prompts and rejected ideas that never reached GitHub. Live PR titles and file lists can change, and our snapshot captures them at retrieval. Branch tips and commit-anchored documents provide immutable references where available. No early formation or decomposition dates were assigned without adequate evidence.
+
+The special issue expects OR tasks evaluated across multiple instances and repeated agent trials, model identifiers and versions from the 2026 release cohort, failures, and contamination controls [@aloise2027]. The audited solver runs and simulations support narrower OR observations. Model release identities, repeated evaluations of the agents, their access conditions and the availability of underlying prompts remain gaps for that venue. A supplementary design could freeze documentary tasks and success predicates, constrain external access, and retain every model run with version, configuration and decision record. Such a study would require a new experimental protocol.
+
+# Conclusion
+
+The documentary record establishes several specific ways human decisions and checks preserved scientific intent across three OR projects. The principal mechanisms were explicit objective and comparison contracts, retention of failed or inconclusive observations, and human decisions recorded with qualified evidence. Evidence of model participation varied across episodes and exact model attribution remained unresolved. An episode-level record makes the scope of each conclusion inspectable and gives researchers a practical structure for auditing future runs.
+
+# Data availability and reproducibility
+
+The public research package provides the frozen PR inventory, changed paths, episode coding, evidence anchors, model-attribution register and analysis code. The edited extracts point to their original sources. Private conversations, unpublished prompts and cluster-native records beyond the available repository sources are outside the released corpus. The article and its public reproduction materials are linked from the [repository](https://github.com/cvictorr2508/spec-driven-human-ai-research-or).
+
+# Appendix. Coding and verification {#sec-appendix}
+
+An episode received the outcome **accepted** when the available record qualified the result within its stated scope, **corrected** when a documented intervention addressed a discrepancy, **rejected** when a proposal or result was explicitly ruled out, **inconclusive** when the evidence left the question open, and **unverifiable** when surviving records could not sustain reconstruction. Scope is defined by the objective in the episode register. Accordingly, a qualified software contract and an accepted scientific result can both receive an acceptance code with different verification coverage.
+
+{{< include appendix/generated/verification.qmd >}}
+
+*Performed* identifies a documented check, including a check that exposed nonconformance. *Omitted* requires a recorded applicable check that was not performed. *N/A* identifies checks outside the scope and *Unknown* identifies insufficient documentation.
+
+::: {.content-visible when-format="html"}
+
+Download the [PR inventory](appendix/data/pull-requests.csv), [changed paths](appendix/data/changed-paths.csv), [PR screening tags](appendix/data/pr-screening.csv), [episode register](appendix/data/episodes.csv), [evidence anchors](appendix/data/evidence-sources.csv), [model-attribution register](appendix/data/model-attribution.csv), [commit snapshots](appendix/data/repository-refs.csv) and [collection metadata](appendix/data/inventory-metadata.json).
+
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

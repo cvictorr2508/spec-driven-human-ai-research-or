@@ -1,0 +1,9 @@
+| Indicator | Documented | Eligible |
+| --- | --- | --- |
+| Contemporaneous specification | 9 | 10 |
+| Reconstructed specification | 1 | 10 |
+| Evidence traceability | 8 | 10 |
+| Human decision | 8 | 10 |
+| Documented correction | 3 | 8 |
+
+: Documentary coverage in the purposively selected episodes. {#tbl-indicators}

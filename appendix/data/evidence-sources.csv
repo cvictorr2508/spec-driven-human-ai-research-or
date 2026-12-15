@@ -1,0 +1,26 @@
+source_id,episode_id,kind,documentary_support,url
+E01,AGRO-01,versioned_document,Retrospective rationale and researcher decision for scalar restoration,https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/559990c39e9bf3b6b8f4ee6ace2fcf5edd082124/docs/s6a_20261021/appendix_b.qmd
+E02,AGRO-01,versioned_checkpoint,Scalar archive prehistory objective invariants and linked native CI,https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/9b41ecc3bc6410bfe90e75d54d72ef1115f25b89/docs/mvp2_scalar_r1_qualification.md
+E03,AGRO-01,pr_record,Superseded closed-unmerged predecessor and its discussion,https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/111
+E04,AGRO-01,ci_report,Successful final scalar regression at the audited head,https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/39323474989
+E05,AGRO-02,pr_record,Time-limited no-incumbent result artifact links and recorded researcher follow-up,https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/132
+E06,AGRO-02,ci_report,Validation and mutation checks for the preserved negative result,https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/40695303717
+E07,AGRO-03,versioned_checkpoint,Fixed-K evidence and pending checksum receipts with preserved OOM history,https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/559990c39e9bf3b6b8f4ee6ace2fcf5edd082124/docs/checkpoints/20261207_mvp3_s5_closeout.md
+E08,AGRO-03,versioned_receipt,Publication-source and data lineage and original supplement boundaries,https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/e8944d9bab0bd59c31f80df6f3467587f451b8cf/manuscript/mvp3-review/preservation-receipt.json
+E09,AGRO-03,pr_record,Author-approved integration and scope of accepted scale evidence,https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/169
+E10,CFL-01,pr_record,Campaign retirement authorization and preservation of technical pilots,https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/98
+E11,CFL-01,versioned_guidance,Author-approved retirement of original and reduced alternatives,https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/blob/0758a3ac38b6987acaa047feff8e5373ce456b5c/AGENTS.md
+E12,CFL-02,versioned_contract,Frozen split provenance executable validation and qualified scope,https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/blob/a2f475682e7b51055d24f487eb2a125426c3373c/docs/research/mvp3/s1a-contract.md
+E13,CFL-02,versioned_guidance,Explicit human authorization for integration following CI,https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/blob/0758a3ac38b6987acaa047feff8e5373ce456b5c/AGENTS.md#L46-L52
+E14,CFL-02,ci_report,Cross-platform offline contract verification,https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/actions/runs/45832487862
+E15,CFL-03,pr_record,CPU-only paired contract and offline scheduler simulation at the open head,https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/109
+E16,CFL-03,versioned_contract,Outcome comparability fixed experimental scope and phase-specific clocks,https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/blob/0758a3ac38b6987acaa047feff8e5373ce456b5c/docs/research/mvp3/academic-working-contract-20261130.txt
+E17,PASCAL-01,pr_record,Approved minimization correction and qualified default-profile telemetry,https://github.com/cvictorr2508/pascal-suite-python/pull/22
+E18,PASCAL-02,versioned_document,Independent documentary reconciliation and qualification of reported generations,https://github.com/cvictorr2508/pascal-suite-python/blob/5e225babe46838e838620dad0ab5b48fec989cfe/docs/result-lineage-audit.md
+E19,PASCAL-02,versioned_registry,Hashes and identities of historical and corrected outputs,https://github.com/cvictorr2508/pascal-suite-python/blob/5e225babe46838e838620dad0ab5b48fec989cfe/publication/result-generations.json
+E20,PASCAL-02,pr_record,Documented acceptance of numerical consistency and limits of the public record,https://github.com/cvictorr2508/pascal-suite-python/pull/30
+E21,PASCAL-03,versioned_audit,Reindexed retry mismatch and explicit corresponding-author disposition,https://github.com/cvictorr2508/pascal-suite-python/blob/1f7192645c0b1674a6978da2e157b1e4fd457eee/docs/scip-retry-audit.md
+E22,PASCAL-03,versioned_receipt,Author-supplied receipt with scope and integrity-versus-equivalence distinction,https://github.com/cvictorr2508/pascal-suite-python/blob/1f7192645c0b1674a6978da2e157b1e4fd457eee/publication/audits/scip-retry-npad-result-20261011.json
+E23,CFL-04,pr_record,Contemporaneous data transformation specification and Jules task attribution,https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/2
+E24,CFL-04,versioned_source,Gurobi parser and Parquet export implementation in the merged tree,https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/blob/f29f7a2acb99b544dbbb48fbf1e427dcd378040e/src/data_transformation/transformer.py
+E25,CFL-04,agent_comment,Jules bot message in the public review discussion,https://github.com/unb-lamfo-or-ai-hpc/cfl-gurobi-gnn/pull/2#issuecomment-4512224318

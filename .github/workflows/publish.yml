@@ -1,0 +1,60 @@
+name: Publish Quarto manuscript
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.9.38'
+          tinytex: true
+      - name: Verify included tables and evidence
+        run: python scripts/analyze.py --check
+      - name: Prepare editable Word template
+        run: python scripts/prepare_word.py
+      - name: Render manuscript, PDF and datasets
+        run: quarto render
+      - name: Check publication files
+        run: |
+          test -s _manuscript/index.html
+          test -s _manuscript/index.pdf
+          test -s _manuscript/index.docx
+          test -s _manuscript/appendix/data/pull-requests.csv
+          test -s _manuscript/appendix/data/episodes.csv
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _manuscript
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

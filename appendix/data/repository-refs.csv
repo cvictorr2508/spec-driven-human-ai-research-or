@@ -1,0 +1,7 @@
+project,repository,observed_date,branch,commit_sha,scope
+AGRO,unb-lamfo-or-ai-hpc/model-agrologistic,2026-12-15,main,7d8c63c51fa9647d4cd0f122308014e23e555bac,Public manuscript and stable repository guidance
+AGRO,unb-lamfo-or-ai-hpc/model-agrologistic,2026-12-15,develop,559990c39e9bf3b6b8f4ee6ace2fcf5edd082124,Research contracts and checkpoint history
+CFL,unb-lamfo-or-ai-hpc/cfl-gurobi-gnn,2026-12-15,main,61ba422c147c3a3d9ae04b49f1607ed5fca4d0e1,Public research record and stable repository guidance
+CFL,unb-lamfo-or-ai-hpc/cfl-gurobi-gnn,2026-12-15,develop,0758a3ac38b6987acaa047feff8e5373ce456b5c,Academic contract and MVP3 evidence
+PASCAL,cvictorr2508/pascal-suite-python,2026-12-15,main,a1a7eddeb38d14722d41d26df8da86eadff5841e,Public manuscript and result provenance
+PASCAL,cvictorr2508/pascal-suite-python,2026-12-15,develop,bddd05ef9fce37535088e087b573a8afcdde9901,Development record and documentary planning

@@ -1,0 +1,24 @@
+project:
+  type: manuscript
+  render:
+    - index.qmd
+  resources:
+    - appendix/data/**
+
+manuscript:
+  article: index.qmd
+  manuscript-url: https://cvictorr2508.github.io/spec-driven-human-ai-research-or/
+
+repo-url: https://github.com/cvictorr2508/spec-driven-human-ai-research-or
+execute:
+  enabled: false
+
+format:
+  html:
+    toc: true
+    number-sections: true
+    theme: cosmo
+  itor-pdf: default
+  docx:
+    reference-doc: itor-reference.docx
+    number-sections: true

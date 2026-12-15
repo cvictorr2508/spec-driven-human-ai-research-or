@@ -1,0 +1,14 @@
+| Episode | Start | End | V1 | V2 | V3 | V4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| AGRO-01 | 2026-10-19 | 2026-10-20 | Performed | Performed | N/A | Unknown |
+| AGRO-02 | 2026-10-28 | 2026-10-28 | Performed | N/A | Performed | N/A |
+| AGRO-03 | 2026-12-03 | 2026-12-07 | Performed | Performed | Performed | Performed |
+| CFL-01 | 2026-11-08 | 2026-11-19 | Performed | N/A | Performed | N/A |
+| CFL-02 | 2026-11-26 | 2026-11-26 | Performed | N/A | Performed | N/A |
+| CFL-03 | 2026-12-13 | Unresolved | Performed | Unknown | Unknown | Unknown |
+| CFL-04 | 2026-05-21 | Unresolved | Unknown | N/A | Unknown | N/A |
+| PASCAL-01 | 2026-09-28 | 2026-09-30 | Performed | Performed | Performed | Performed |
+| PASCAL-02 | 2026-10-11 | 2026-10-11 | Performed | N/A | Performed | Performed |
+| PASCAL-03 | 2026-10-11 | 2026-10-11 | Performed | N/A | Performed | Unknown |
+
+: Verification incidence and documentary date bounds. {#tbl-verification}

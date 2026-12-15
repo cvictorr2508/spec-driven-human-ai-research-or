@@ -1,0 +1,9 @@
+| Disposition | Episodes |
+| --- | --- |
+| Accepted | 3 |
+| Corrected | 3 |
+| Rejected | 1 |
+| Inconclusive | 3 |
+| Unverifiable | 0 |
+
+: Disposition of the selected episodes. {#tbl-outcomes}

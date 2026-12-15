@@ -1,0 +1,11 @@
+{
+  "cutoff_utc": "2026-12-15T13:37:12Z",
+  "retrieved_utc": "2026-12-15T13:38:31Z",
+  "repositories": {
+    "AGRO": "unb-lamfo-or-ai-hpc/model-agrologistic",
+    "CFL": "unb-lamfo-or-ai-hpc/cfl-gurobi-gnn",
+    "PASCAL": "cvictorr2508/pascal-suite-python"
+  },
+  "source": "GitHub REST /repos/{owner}/{repo}/pulls?state=all",
+  "include_changed_paths": true
+}

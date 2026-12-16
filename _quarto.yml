@@ -6,6 +6,7 @@ project:
     - appendix/data/**
     - figures/documentary-timeline.pdf
     - formats/m04-wiley.pdf
+    - formats/m04-itor.pdf
 
 manuscript:
   article: index.qmd
@@ -14,6 +15,7 @@ manuscript:
 repo-url: https://github.com/cvictorr2508/spec-driven-human-ai-research-or
 execute:
   enabled: false
+format-links: [docx]
 
 format:
   html:

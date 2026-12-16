@@ -33,14 +33,22 @@ python scripts/collect_inventory.py --files --cutoff 2026-12-15T13:37:12Z --outp
 
 GitHub REST exposes PR descriptions, branch heads and changed paths as of retrieval. A later query can reconstruct the historical status using timestamps but can return updated live metadata. The frozen CSVs therefore serve as the analytical input. An authenticated GitHub connection provides the request quota needed for the full changed-path census.
 
-## Template provenance
+## ITOR LaTeX edition
 
-The project follows the Quarto Manuscript and deploy workflow structure used in [quarto-sbc](https://github.com/cvictorr2508/quarto-sbc/tree/88eaa11eeee9f86cd8594466e4644b321c8d7b75). The default PDF uses the journal's published page and type dimensions for working review.
+The [ITOR LaTeX manuscript](formats/m04-itor.pdf) uses the journal's official class and bibliography style. The [format comparison](appendix/itor-format.md) records differences from the earlier generic PDF. The Quarto project and deployment follow the structure used in [quarto-sbc](https://github.com/cvictorr2508/quarto-sbc/tree/88eaa11eeee9f86cd8594466e4644b321c8d7b75).
 
-The [Wiley LaTeX working PDF](formats/m04-wiley.pdf) was built from the manuscript using the official publisher-wide `WileyDesign.zip` retrieved from Wiley Author Services on 16 December 2026. The copy supplied by the researcher has the same SHA-256, `23c66ffb5491b0a228e47b7cf2f5247d878c71cdf7bcfb27913ebc376c765935`. The archive contains Wiley's standard `USG.cls` v6.0 in a folder labelled `OD-TwoColumn (Nov 2026)`. The exporter uses the original class and the author-date references generated from the Quarto source. Run it after `quarto render` and provide a writable output folder. TeX Live needs the dependencies loaded by the Wiley class, including `dashrule`, `stix2-type1`, `tikzpagenodes`, `ifoddpage` and `boites`.
+Build the ITOR edition with Quarto, pdfLaTeX and BibTeX. Supply the original `itor.zip` and a writable destination.
+
+```sh
+python scripts/build_itor.py /path/to/itor.zip /path/to/itor-build
+```
+
+When changing the manuscript, regenerate the journal PDF and copy it into `formats/m04-itor.pdf` before publishing. The Pages workflow checks that the deployed copy matches the repository artifact and that the manuscript page links to it. [ITOR author guidelines](https://onlinelibrary.wiley.com/page/journal/14753995/homepage/forauthors.html) · [ITOR macro ZIP](https://onlinelibrary.wiley.com/pb-assets/assets/14753995/itor-1778264085460.zip).
+
+## Earlier Wiley LaTeX edition
+
+The [generic Wiley working PDF](formats/m04-wiley.pdf) preserves the earlier comparison version. It uses the publisher-wide `WileyDesign.zip`, SHA-256 `23c66ffb5491b0a228e47b7cf2f5247d878c71cdf7bcfb27913ebc376c765935`. Its manuscript content corresponds to [e5b3e7b](https://github.com/cvictorr2508/spec-driven-human-ai-research-or/commit/e5b3e7bb819a9995d80748718a36811e08eed615). To rebuild that edition, render the corresponding Quarto source and run the Wiley exporter. The required Wiley class dependencies include `dashrule`, `stix2-type1`, `tikzpagenodes`, `ifoddpage` and `boites`. [Wiley Author Services](https://authors.wiley.com/author-resources/Journal-Authors/Prepare/latex-template.html).
 
 ```sh
 python scripts/build_wiley.py /path/to/WileyDesign.zip /path/to/wiley-build
 ```
-
-The Wiley PDF is a build artifact committed for GitHub Pages. This edition uses the manuscript content from [e5b3e7b](https://github.com/cvictorr2508/spec-driven-human-ai-research-or/commit/e5b3e7bb819a9995d80748718a36811e08eed615). When updating the Wiley edition, regenerate the PDF and copy it to `formats/m04-wiley.pdf`. The generic package and the ZIP linked by the ITOR author guidelines have separate download URLs. The journal's ZIP remained inaccessible in this audit. Equivalence with its submission example is unverified. [Wiley Author Services](https://authors.wiley.com/author-resources/Journal-Authors/Prepare/latex-template.html) · [ITOR author guidelines](https://onlinelibrary.wiley.com/page/journal/14753995/homepage/forauthors.html) · [ITOR macro ZIP](https://onlinelibrary.wiley.com/pb-assets/assets/14753995/itor-1778264085460.zip).

@@ -40,6 +40,8 @@ jobs:
           test -s _manuscript/appendix/data/episodes.csv
           test -s _manuscript/figures/documentary-timeline.pdf
           cmp formats/m04-wiley.pdf _manuscript/formats/m04-wiley.pdf
+          cmp formats/m04-itor.pdf _manuscript/formats/m04-itor.pdf
+          grep -F 'href="formats/m04-itor.pdf"' _manuscript/index.html
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3

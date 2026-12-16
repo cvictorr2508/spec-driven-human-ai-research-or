@@ -20,7 +20,7 @@ csl: references.csl
 **Keywords** — operations research, AI-assisted research, specification, human oversight, mathematical verification, provenance, reproducibility.
 
 ::: {.content-visible when-format="html"}
-[Download the working PDF compiled with the Wiley LaTeX template](formats/m04-wiley.pdf).
+[Download the manuscript compiled with the official ITOR LaTeX template](formats/m04-itor.pdf).
 :::
 
 # Introduction
@@ -47,7 +47,7 @@ We recorded contemporaneous and reconstructed specifications separately. For evi
 
 # Scientific assurance framework
 
-The Agrologistic methodology appendix describes six phases of supervised work. We retain those phases and use **specification** as a versioned link among the phases. Source and evidence identifiers persist across returns to a prior phase. An infeasible implementation may require revisiting the mathematical premise. A valid run with unqualified inputs may require revisiting the experiment contract. [Agrologistic Appendix B](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/e8944d9bab0bd59c31f80df6f3467587f451b8cf/manuscript/mvp3-review/supplement.tex#L292).
+The Agrologistic methodology appendix describes six phases of supervised work, summarized in @tbl-phases. We retain those phases and use **specification** as a versioned link among the phases. Source and evidence identifiers persist across returns to a prior phase. An infeasible implementation may require revisiting the mathematical premise. A valid run with unqualified inputs may require revisiting the experiment contract. [Agrologistic Appendix B](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/e8944d9bab0bd59c31f80df6f3467587f451b8cf/manuscript/mvp3-review/supplement.tex#L292).
 
 | Phase | Scientific function | Documentary output |
 | --- | --- | --- |
@@ -96,6 +96,8 @@ The levels of verification provide separate evidence about the object of the cla
 
 ![Chronology of ten audited development episodes in 2026. Symbols locate the earliest dated record. A horizontal line extends to the documented end where the dates differ. Hollow symbols mark episodes without a documented end.](figures/documentary-timeline.png){#fig-chronology fig-alt="Timeline by project. One audited CFL-GNN implementation begins in May. The remaining episodes begin between late September and mid-December. Two inconclusive CFL-GNN episodes have no documented end."}
 
+@tbl-indicators reports documentary coverage, and @tbl-outcomes reports the disposition of the ten episodes.
+
 {{< include appendix/generated/indicators.qmd >}}
 
 {{< include appendix/generated/outcomes.qmd >}}
@@ -126,9 +128,16 @@ The documentary record establishes several specific ways human decisions and che
 
 The public research package provides the frozen PR inventory, changed paths, episode coding, evidence anchors, model-attribution register and analysis code. The edited extracts point to their original sources. Private conversations, unpublished prompts and cluster-native records beyond the available repository sources are outside the released corpus. The article and its public reproduction materials are linked from the [repository](https://github.com/cvictorr2508/spec-driven-human-ai-research-or).
 
-# Appendix. Coding and verification {#sec-appendix}
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+# Appendix A. Coding and verification {#sec-appendix}
 
 An episode received the outcome **accepted** when the available record qualified the result within its stated scope, **corrected** when a documented intervention addressed a discrepancy, **rejected** when a proposal or result was explicitly ruled out, **inconclusive** when the evidence left the question open, and **unverifiable** when surviving records could not sustain reconstruction. Scope is defined by the objective in the episode register. Accordingly, a qualified software contract and an accepted scientific result can both receive an acceptance code with different verification coverage.
+
+@tbl-verification records the checks by episode, including checks that exposed nonconformance.
 
 {{< include appendix/generated/verification.qmd >}}
 
@@ -138,9 +147,5 @@ An episode received the outcome **accepted** when the available record qualified
 
 Download the [PR inventory](appendix/data/pull-requests.csv), [changed paths](appendix/data/changed-paths.csv), [PR screening tags](appendix/data/pr-screening.csv), [episode register](appendix/data/episodes.csv), [evidence anchors](appendix/data/evidence-sources.csv), [model-attribution register](appendix/data/model-attribution.csv), [account usage transcription](appendix/data/openai-account-models.csv), [commit snapshots](appendix/data/repository-refs.csv), [collection metadata](appendix/data/inventory-metadata.json) and [vector chronology](figures/documentary-timeline.pdf).
 
-:::
-
-# References {.unnumbered}
-
-::: {#refs}
+See the [earlier Wiley layout](formats/m04-wiley.pdf) and the [format comparison](https://github.com/cvictorr2508/spec-driven-human-ai-research-or/blob/main/appendix/itor-format.md).
 :::

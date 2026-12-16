@@ -19,6 +19,10 @@ csl: references.csl
 
 **Keywords** — operations research, AI-assisted research, specification, human oversight, mathematical verification, provenance, reproducibility.
 
+::: {.content-visible when-format="html"}
+[Download the working PDF compiled with the Wiley LaTeX template](formats/m04-wiley.pdf).
+:::
+
 # Introduction
 
 The research record of a computational operations research (OR) project may contain a mathematical model, a software implementation, a set of experiments and a manuscript that interprets the results. Each transformation introduces a distinct opportunity for error. A solver may optimize an objective in the wrong direction. A valid incumbent may come from a different experiment from the one approved. A table of internally consistent measurements may combine trials that use different effective seeds. When AI assistants contribute to modeling or implementation, researchers need evidence that identifies whose instruction governed each transformation and what was verified before the result was accepted.

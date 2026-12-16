@@ -5,6 +5,7 @@ project:
   resources:
     - appendix/data/**
     - figures/documentary-timeline.pdf
+    - formats/m04-wiley.pdf
 
 manuscript:
   article: index.qmd

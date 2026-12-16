@@ -1,0 +1,14 @@
+capture_id,period_start,period_end,model_label,attribution_scope
+U01,2026-09-18,2026-10-17,gpt-6-astra,account
+U01,2026-09-18,2026-10-17,gpt-6.1-sol,account
+U01,2026-09-18,2026-10-17,gpt-5.6-sol,account
+U01,2026-09-18,2026-10-17,gpt-6-sol,account
+U01,2026-09-18,2026-10-17,gpt-5.6-luna,account
+U01,2026-09-18,2026-10-17,gpt-6-luna,account
+U02,2026-10-18,2026-11-16,gpt-6.1-sol,account
+U02,2026-10-18,2026-11-16,gpt-6-astra,account
+U02,2026-10-18,2026-11-16,gpt-6-luna,account
+U03,2026-11-17,2026-12-16,gpt-6.1-sol,account
+U03,2026-11-17,2026-12-16,gpt-6.2-sol,account
+U03,2026-11-17,2026-12-16,gpt-6.3-astra,account
+U03,2026-11-17,2026-12-16,gpt-6-luna,account

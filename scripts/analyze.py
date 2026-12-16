@@ -176,11 +176,19 @@ def main():
     prs, paths, episodes, sources, models, refs = [read_csv(name) for name in inputs]
     snapshot = json.loads((DATA / "inventory-metadata.json").read_text(encoding="utf-8"))
     covered_prs = validate(prs, paths, episodes, sources, models, refs, snapshot)
+    account_models = read_csv("openai-account-models.csv")
+    indexed(account_models, ("capture_id", "model_label"))
+    for row in account_models:
+        require(row["attribution_scope"] == "account" and row["model_label"].startswith("gpt-"),
+                f"Unexpected account attribution: {row}")
+        require(date.fromisoformat(row["period_start"]) <= date.fromisoformat(row["period_end"]),
+                f"Invalid account dashboard window: {row}")
     write_csv(DATA / "pr-screening.csv", screen_prs(prs, paths), args.check)
     for name, content in render_tables(prs, episodes, paths, snapshot).items():
         output(GENERATED / name, content, args.check)
     print(f"Verified {len(prs)} PRs, {len(paths)} paths across {len(covered_prs)} PRs, "
-          f"{len(episodes)} episodes, {len(sources)} evidence links and {len(models)} model records.")
+          f"{len(episodes)} episodes, {len(sources)} evidence links, {len(models)} model records "
+          f"and {len(account_models)} supplemental account observations.")
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ The inventory and coding refer to the three public repositories listed in [colle
 | [episodes.csv](data/episodes.csv) | An episode identified by episode ID | Scoped objective, specification, implementation, checks, dispositions and limits |
 | [evidence-sources.csv](data/evidence-sources.csv) | A documented observation linked to an episode | Source type, support and link |
 | [model-attribution.csv](data/model-attribution.csv) | A reported tool or attribution gap | Provider, exact identifier, version, dates, configuration and eligibility evidence |
+| [openai-account-models.csv](data/openai-account-models.csv) | An observed model label in an account dashboard window | Supplemental account-level evidence. See the [attribution notes](attribution.md) for provenance and limits. |
 | [repository-refs.csv](data/repository-refs.csv) | One observed branch tip per project and branch | Branch and immutable commit identities |
 | [inventory-metadata.json](data/inventory-metadata.json) | Collection event | Repositories, UTC cut-off, retrieval time and source endpoints |
 

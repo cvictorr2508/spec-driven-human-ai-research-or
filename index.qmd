@@ -234,6 +234,14 @@ Future research could test whether traceable specifications help researchers det
 
 The public research package contains the frozen PR inventory, changed paths, episode coding, evidence anchors, model-attribution register, Gurobi 14 resource extract and analysis code. It identifies the version of each source repository and preserves the outputs needed to check the reported counts. The public extracts link to their source documents. The [repository](https://github.com/cvictorr2508/spec-driven-human-ai-research-or) and the coding appendix give access to the reproduction materials.
 
+# Acknowledgements
+
+The authors gratefully acknowledge the Núcleo de Processamento de Alto Desempenho (NPAD) at the Universidade Federal do Rio Grande do Norte (UFRN), Brazil, for providing access to the high-performance computing infrastructure used in this research.
+
+# Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
+
+During preparation, the authors used Gurobot, Gemini and GPT/ChatGPT systems, including ChatGPT Codex, for technical discussion, software development, language refinement and visualization. Historical records name Gemini 3.1 Pro and ChatGPT Codex with models 6.1 Sol and 6.0 Astra where documented; this does not attribute all work to a verified model/version chronology. The methodological section distinguishes retained evidence from retrospective accounts. The human authors reviewed and edited the content and retain full responsibility for scientific claims and the article.
+
 # References {.unnumbered}
 
 ::: {#refs}

@@ -38,6 +38,9 @@ jobs:
           test -s _manuscript/index.docx
           test -s _manuscript/appendix/data/pull-requests.csv
           test -s _manuscript/appendix/data/episodes.csv
+          cmp appendix/data/agrologistic-gurobi14-hpc.csv _manuscript/appendix/data/agrologistic-gurobi14-hpc.csv
+          cmp figures/human-ai-workflow.png _manuscript/figures/human-ai-workflow.png
+          cmp figures/human-ai-workflow.LICENSE _manuscript/figures/human-ai-workflow.LICENSE
           test -s _manuscript/figures/documentary-timeline.pdf
           cmp formats/m04-wiley.pdf _manuscript/formats/m04-wiley.pdf
           cmp formats/m04-itor.pdf _manuscript/formats/m04-itor.pdf

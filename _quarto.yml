@@ -5,6 +5,7 @@ project:
   resources:
     - appendix/data/**
     - figures/documentary-timeline.pdf
+    - figures/human-ai-workflow.LICENSE
     - formats/m04-wiley.pdf
     - formats/m04-itor.pdf
 

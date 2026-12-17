@@ -12,6 +12,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 ITOR_SHA256 = "b92bcbce60f371f23a3c724bd235ba6e5760d280765c002f1e7c7e2db379e653"
 JOB = "m04-itor"
+WORKFLOW_FIGURE = "human-ai-workflow.png"
 HEADER = r"""
 \makeatletter
 \let\itor@kernelenddocument\enddocument
@@ -29,7 +30,7 @@ HEADER = r"""
   \fi}
 \makeatother
 \usepackage[authoryear]{natbib}
-\usepackage{array,booktabs,calc,longtable,needspace,etoolbox}
+\usepackage{array,booktabs,calc,longtable,needspace,etoolbox,float}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
@@ -112,6 +113,7 @@ def export_manuscript(destination):
     pictures = staging / "figures"
     pictures.mkdir(exist_ok=True)
     shutil.copyfile(ROOT / "figures" / "documentary-timeline.png", pictures / "documentary-timeline.png")
+    shutil.copyfile(ROOT / "figures" / WORKFLOW_FIGURE, pictures / WORKFLOW_FIGURE)
     (staging / "_quarto.yml").write_text(
         "project:\n  render: [index.qmd]\nformat:\n  latex:\n    number-sections: true\n"
         "execute:\n  enabled: false\n", encoding="utf-8", newline="\n"
@@ -136,6 +138,7 @@ def main():
     figures = destination / "figures"
     figures.mkdir(exist_ok=True)
     shutil.copyfile(ROOT / "figures" / "documentary-timeline.pdf", figures / "documentary-timeline.pdf")
+    shutil.copyfile(ROOT / "figures" / WORKFLOW_FIGURE, figures / WORKFLOW_FIGURE)
     latex = ["pdflatex", "-halt-on-error", "-interaction=nonstopmode", f"{JOB}.tex"]
     run(latex, destination)
     run(["bibtex", JOB], destination)

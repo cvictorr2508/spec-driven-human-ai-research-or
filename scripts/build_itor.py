@@ -29,16 +29,18 @@ HEADER = r"""
     \endgroup
   \fi}
 \makeatother
-\usepackage[authoryear]{natbib}
 \usepackage{array,booktabs,calc,longtable,needspace,etoolbox,float}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
+\newlength{\bibhang}
 \setlength{\LTcapwidth}{\textwidth}
 \AtBeginEnvironment{longtable}{\tablefont}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \setlength{\emergencystretch}{3em}
 \makeatletter
+% Printed GitHub footnotes need breakpoints within commit hashes.
+\g@addto@macro\UrlBreaks{\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9\do\a\do\b\do\c\do\d\do\e\do\f}
 % Use the journal's title block with draft metadata in place of publisher metadata.
 \renewcommand{\slugline}{{\small\centering\vspace*{-32pt}Working manuscript\par}}
 \let\itor@originalplain\ps@plain
@@ -49,7 +51,6 @@ HEADER = r"""
   \let\@evenfoot\@empty\let\@oddfoot\@empty}
 \makeatother
 \pagestyle{headings}
-\begin{document}
 """
 
 
@@ -57,19 +58,21 @@ def copy_journal_files(archive, destination):
     if hashlib.sha256(archive.read_bytes()).hexdigest() != ITOR_SHA256:
         raise SystemExit("The archive differs from the ITOR ZIP recorded in the format notes.")
     with ZipFile(archive) as package:
-        for name in ("itor.cls", "itor.bst"):
-            (destination / name).write_bytes(package.read(f"itor/{name}"))
+        (destination / "itor.cls").write_bytes(package.read("itor/itor.cls"))
 
 
 def native_source(exported):
     title = re.search(r"\\title\{([^{}]+)\}", exported).group(1)
+    author = re.search(r"\\author\{([^{}]+)\}", exported).group(1)
     abstract = re.search(r"\\begin\{abstract\}\s*(.*?)\\end\{abstract\}", exported, re.S)
     keywords = re.search(r"pdfkeywords=\{([^{}]+)\}", exported).group(1)
+    citation_setup = re.search(
+        r"(?ms)^% definitions for citeproc citations\n.*?^\\newcommand\{\\CSLIndent\}[^\n]*\n",
+        exported,
+    )
+    if citation_setup is None:
+        raise SystemExit("Export the manuscript with citeproc and the APA CSL style.")
     body, _ = exported[abstract.end():].rsplit(r"\end{document}", 1)
-    body = re.sub(r"\\textbf\{Keywords\}.*?(?=\n\s*\n)", "", body, count=1, flags=re.S)
-    body = re.sub(r"(?m)^\\section\*\{References\}\\label\{references\}\n"
-                  r"\\addcontentsline\{toc\}\{section\}\{References\}\s*", "", body)
-    body = re.sub(r"(?m)^\\bibliography\{[^{}]+\}\s*$", "", body)
     body = body.replace(r"Figure~\ref{", r"Fig.~\ref{")
     body = re.sub(r"(?m)^\\pandocbounded\{\\includegraphics.*?\{figures/documentary-timeline\.png\}\}$",
                   lambda _: r"\includegraphics[width=134mm]{figures/documentary-timeline.pdf}", body)
@@ -79,20 +82,24 @@ def native_source(exported):
     if appendix is None:
         raise SystemExit("The Quarto export is missing the Appendix A heading.")
     front = (
-        r"\title{" + title + "}\n"
+        "\\begin{document}\n" + r"\title{" + title + "}\n"
         + r"\hypersetup{pdftitle={" + title + r"},pdfsubject={Working manuscript in the ITOR author template}}" + "\n"
-        + r"\author[Working manuscript]{Author details pending}" + "\n"
+        + r"\author{" + author + "}\n"
+        + "\\affil{University of Brasilia, Brazil}\n"
+        + "\\affil{ORCID: \\url{https://orcid.org/0000-0001-5913-2997}}\n"
+        + "\\email{\\href{mailto:vrcelestino@unb.br}{vrcelestino@unb.br}}\n"
         + r"\begin{abstract}" + "\n" + abstract.group(1) + "\n" + r"\end{abstract}" + "\n"
         + r"\keywords{" + "; ".join(" ".join(key.split()) for key in keywords.split(",")) + "}\n"
         + r"\maketitle" + "\n"
     )
-    bibliography = "\n\\bibliographystyle{itor}\n\\bibliography{references}\n"
     appendix_heading = (
         r"\appsection{" + appendix.group(1) + r"}\label{sec-appendix}" + "\n"
         r"\renewcommand*{\theHtable}{appendix.\thesection.\arabic{table}}" + "\n"
         r"\renewcommand*{\theHfigure}{appendix.\thesection.\arabic{figure}}"
     )
-    return HEADER + front + body[:appendix.start()] + bibliography + appendix_heading + body[appendix.end():] + "\\end{document}\n"
+    csl = citation_setup.group() + "\\AtBeginEnvironment{CSLReferences}{\\bibfont}\n"
+    return (HEADER + csl + front + body[:appendix.start()] + appendix_heading
+            + body[appendix.end():] + "\\end{document}\n")
 
 
 def run(command, directory):
@@ -106,7 +113,7 @@ def export_manuscript(destination):
     # bundler also manages the site output and is unnecessary for this build.
     staging = destination / "quarto-export"
     staging.mkdir(exist_ok=True)
-    for name in ("index.qmd", "references.bib", "references.csl"):
+    for name in ("index.qmd", "references.bib", "apa.csl"):
         shutil.copyfile(ROOT / name, staging / name)
     shutil.copytree(ROOT / "appendix" / "generated", staging / "appendix" / "generated",
                     dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.ipynb", "*-preview.html", "*_files"))
@@ -118,7 +125,7 @@ def export_manuscript(destination):
         "project:\n  render: [index.qmd]\nformat:\n  latex:\n    number-sections: true\n"
         "execute:\n  enabled: false\n", encoding="utf-8", newline="\n"
     )
-    run(["quarto", "render", "index.qmd", "--to", "latex", "--natbib"], staging)
+    run(["quarto", "render", "index.qmd", "--to", "latex"], staging)
     return (staging / "index.tex").read_text(encoding="utf-8")
 
 
@@ -126,7 +133,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("output_dir", type=Path)
-    parser.add_argument("--exported-tex", type=Path, help="Reuse a fresh Quarto LaTeX export made with --natbib.")
+    parser.add_argument("--exported-tex", type=Path, help="Reuse a fresh Quarto LaTeX export with citeproc.")
     args = parser.parse_args()
     destination = args.output_dir.resolve()
     destination.mkdir(parents=True, exist_ok=True)
@@ -134,14 +141,11 @@ def main():
     exported = (args.exported_tex.read_text(encoding="utf-8") if args.exported_tex
                 else export_manuscript(destination))
     (destination / f"{JOB}.tex").write_text(native_source(exported), encoding="utf-8", newline="\n")
-    shutil.copyfile(ROOT / "references.bib", destination / "references.bib")
     figures = destination / "figures"
     figures.mkdir(exist_ok=True)
     shutil.copyfile(ROOT / "figures" / "documentary-timeline.pdf", figures / "documentary-timeline.pdf")
     shutil.copyfile(ROOT / "figures" / WORKFLOW_FIGURE, figures / WORKFLOW_FIGURE)
     latex = ["pdflatex", "-halt-on-error", "-interaction=nonstopmode", f"{JOB}.tex"]
-    run(latex, destination)
-    run(["bibtex", JOB], destination)
     for _ in range(2):
         run(latex, destination)
     print(destination / f"{JOB}.pdf")

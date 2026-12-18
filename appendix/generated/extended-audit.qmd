@@ -1,0 +1,8 @@
+| Case | Native | Technical | Documentary | Limited | Total |
+| --- | --- | --- | --- | --- | --- |
+| C1 | 17 | 17 | 3 | 1 | 38 |
+| C2 | 24 | 8 | 2 | 3 | 37 |
+| C3 | 6 | 3 | 5 | 1 | 15 |
+| All | 47 | 28 | 10 | 5 | 90 |
+
+: Primary support recorded in the extended episode audit. {#tbl-extended-audit}

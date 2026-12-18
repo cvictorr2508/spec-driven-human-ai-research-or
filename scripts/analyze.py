@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "appendix" / "data"
 GENERATED = ROOT / "appendix" / "generated"
-PROJECTS = {"AGRO": "Agrologistic", "CFL": "CFL-GNN", "PASCAL": "PaScal"}
+PROJECTS = {"AGRO": "C1", "CFL": "C2", "PASCAL": "C3"}
 PR_STATES = ("merged", "open", "closed_unmerged")
 OUTCOMES = ("ACCEPTED", "CORRECTED", "REJECTED", "INCONCLUSIVE", "UNVERIFIABLE")
 VERIFICATION = ("1", "0", "NA_NOT_APPLICABLE", "NA_UNAVAILABLE")
@@ -151,6 +151,30 @@ def render_tables(prs, episodes, paths, snapshot):
     return {"census.qmd": census, "indicators.qmd": indicators, "outcomes.qmd": outcomes, "verification.qmd": coverage}
 
 
+def extended_summary(rows, prs):
+    inventory = indexed(prs, ("project", "number"))
+    indexed(rows, ("project", "number"))
+    support = ("native", "technical", "documentary", "limited")
+    counts = Counter()
+    for row in rows:
+        key = (row["project"], row["number"])
+        source = inventory.get(key)
+        require(source is not None, f"Extended episode outside the frozen inventory: {key}")
+        require((row["created_at"], row["url"]) == (source["created_at"], source["url"]),
+                f"Extended episode identity mismatch: {key}")
+        require(row["domain"] in {"formulation", "protocol", "evidence"} and row["support"] in support,
+                f"Invalid extended episode coding: {key}")
+        require(row["campaign_family"] and row["observation"], f"Missing audit evidence: {key}")
+        counts[row["project"], row["support"]] += 1
+    summary = []
+    for project, name in PROJECTS.items():
+        values = [counts[project, item] for item in support]
+        summary.append([name, *values, sum(values)])
+    summary.append(["All", *[sum(record[column] for record in summary) for column in range(1, 6)]])
+    return table(["Case", "Native", "Technical", "Documentary", "Limited", "Total"], summary,
+                 "Primary support recorded in the extended episode audit.", "extended-audit")
+
+
 def write_csv(path, rows, check):
     from io import StringIO
 
@@ -186,8 +210,11 @@ def main():
     write_csv(DATA / "pr-screening.csv", screen_prs(prs, paths), args.check)
     for name, content in render_tables(prs, episodes, paths, snapshot).items():
         output(GENERATED / name, content, args.check)
+    extended = read_csv("extended-episodes.csv")
+    output(GENERATED / "extended-audit.qmd", extended_summary(extended, prs), args.check)
     print(f"Verified {len(prs)} PRs, {len(paths)} paths across {len(covered_prs)} PRs, "
-          f"{len(episodes)} episodes, {len(sources)} evidence links, {len(models)} model records "
+          f"{len(episodes)} detailed and {len(extended)} extended episodes, "
+          f"{len(sources)} evidence links, {len(models)} model records "
           f"and {len(account_models)} supplemental account observations.")
 
 

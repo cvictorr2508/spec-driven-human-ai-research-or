@@ -12,7 +12,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures" / "documentary-timeline"
-PROJECTS = {"AGRO": "Agrologistic", "CFL": "CFL-GNN", "PASCAL": "PaScal"}
+PROJECTS = {"AGRO": "C1", "CFL": "C2", "PASCAL": "C3"}
 OUTCOMES = {
     "ACCEPTED": ("#10664A", "square"),
     "CORRECTED": ("#254887", "diamond"),

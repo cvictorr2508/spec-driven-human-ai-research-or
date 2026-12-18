@@ -1,8 +1,8 @@
 | Case | Merged | Open | Closed unmerged | Total |
 | --- | --- | --- | --- | --- |
-| Agrologistic | 177 | 4 | 4 | 185 |
-| CFL-GNN | 106 | 2 | 1 | 109 |
-| PaScal | 32 | 0 | 0 | 32 |
+| C1 | 177 | 4 | 4 | 185 |
+| C2 | 106 | 2 | 1 | 109 |
+| C3 | 32 | 0 | 0 | 32 |
 | All | 315 | 6 | 5 | 326 |
 
 : Public pull requests at 2026-12-15 13:37:12 UTC. The inventory includes 9,445 changed-path records. {#tbl-census}

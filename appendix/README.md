@@ -8,6 +8,7 @@ The inventory and coding refer to the three public repositories listed in [colle
 | [changed-paths.csv](data/changed-paths.csv) | A path identified by project, PR number and file path | Changes as reported by GitHub REST, including prior paths for renames |
 | [pr-screening.csv](data/pr-screening.csv) | One row per PR | Pipe-delimited, rule-based screening tags derived from titles and paths |
 | [episodes.csv](data/episodes.csv) | An episode identified by episode ID | Scoped objective, specification, implementation, checks, dispositions and limits |
+| [extended-episodes.csv](data/extended-episodes.csv) | One substantive episode per source PR | Documented evidence domain, support, campaign family and public source. See the [extended audit protocol](expanded-audit.md). |
 | [agrologistic-gurobi14-hpc.csv](data/agrologistic-gurobi14-hpc.csv) | One validated fixed-policy AMD run per warehouse population | Native version, model dimensions, quality, timing, distinct memory measures and archive check |
 | [evidence-sources.csv](data/evidence-sources.csv) | A documented observation linked to an episode | Source type, support and link |
 | [model-attribution.csv](data/model-attribution.csv) | A reported tool or attribution gap | Provider, exact identifier, version, dates, configuration and eligibility evidence |

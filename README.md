@@ -35,9 +35,9 @@ GitHub REST exposes PR descriptions, branch heads and changed paths as of retrie
 
 ## ITOR LaTeX edition
 
-The [ITOR LaTeX manuscript](formats/m04-itor.pdf) uses the journal's official class and bibliography style. The [format comparison](appendix/itor-format.md) records differences from the earlier generic PDF. The Quarto project and deployment follow the structure used in [quarto-sbc](https://github.com/cvictorr2508/quarto-sbc/tree/88eaa11eeee9f86cd8594466e4644b321c8d7b75).
+The [ITOR LaTeX manuscript](formats/m04-itor.pdf) uses the journal's official class. The revision uses the vendored APA 7th edition CSL style for citations and references in all formats. The [format comparison](appendix/itor-format.md) documents the adaptation. The Quarto project and deployment follow the structure used in [quarto-sbc](https://github.com/cvictorr2508/quarto-sbc/tree/88eaa11eeee9f86cd8594466e4644b321c8d7b75).
 
-Build the ITOR edition with Quarto, pdfLaTeX and BibTeX. Supply the original `itor.zip` and a writable destination.
+Build the ITOR edition with Quarto and pdfLaTeX. Supply the original `itor.zip` and a writable destination.
 
 ```sh
 python scripts/build_itor.py /path/to/itor.zip /path/to/itor-build
